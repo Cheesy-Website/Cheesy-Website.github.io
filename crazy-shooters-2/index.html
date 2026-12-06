@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Crazy Shooters 2</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="TemplateData/UnityProgress.js"></script>
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+        var gameInstance = UnityLoader.instantiate("gameContainer", "Build/game.json", {onProgress: UnityProgress});
+    </script>
+    <style>
+        html, body, .webgl-content {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #231F20;
+        }
+        #gameContainer {
+            position: relative;
+            width: 100vw !important;
+            height: 100vh !important;
+            filter: brightness(1.5) contrast(1.5);
+        }
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        .webgl-content .logo {
+            position: absolute;
+            left: 50%;
+            top: 42%;
+            transform: translate(-50%, -50%);
+            width: 154px;
+            height: 130px;
+            background: url('TemplateData/progressLogo.Dark.png') no-repeat center / contain;
+            z-index: 10;
+        }
+        .webgl-content .progress {
+            position: absolute;
+            left: 50%;
+            top: 56%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 18px;
+            background: #3a3537;
+            border: 2px solid #ffffff;
+            border-radius: 3px;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .webgl-content .progress .full {
+            float: left;
+            height: 100%;
+            background: #ffffff;
+            transition: width 0.1s linear;
+        }
+        .webgl-content .progress .empty {
+            float: right;
+            height: 100%;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="webgl-content">
+        <div id="gameContainer"></div>
+    </div>
+</body>
+</html>
