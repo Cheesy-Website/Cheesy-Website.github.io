@@ -582,7 +582,7 @@ document.addEventListener("click", function(e) {
     </a> </p>
 
 	<!-- Popup Overlay -->
-<div id="popup-overlay">
+ <div id="popup-overlay"> 
   <div id="popup-box">
     <p>
       I am not going to be working on this as much as usual, however it will still be receiving some updates. Mostly just bug fixes, but sometimes I will add games.
@@ -595,82 +595,82 @@ document.addEventListener("click", function(e) {
   </div>
 </div>
 
-<script>
-  const COOKIE_NAME = "hideMaintenancePopup";
-  const CHANGELOG_COOKIE = "changelog";
-  const CURRENT_CHANGELOG = "1.3.7.5";
+// <script>
+  //const COOKIE_NAME = "hideMaintenancePopup";
+  //const CHANGELOG_COOKIE = "changelog";
+  //const CURRENT_CHANGELOG = "1.3.7.5";
 
-  const changelogMessage =
-    "New update detected! Please check the changelog for details.";
+ // const changelogMessage =
+ //   "New update detected! Please check the changelog for details.";
 
-  function setCookie(name, value, days) {
-    const date = new Date();
-    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-    document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
-  }
+//  function setCookie(name, value, days) {
+//    const date = new Date();
+//    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+//    document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
+//  }
 
-  function getCookie(name) {
-    return document.cookie
-      .split("; ")
-      .find(row => row.startsWith(name + "="))
-      ?.split("=")[1];
-  }
+//  function getCookie(name) {
+//    return document.cookie
+//      .split("; ")
+//      .find(row => row.startsWith(name + "="))
+//      ?.split("=")[1];
+//  }
 
-  function showPopup() {
-    document.body.style.overflow = "hidden";
-    document.getElementById("popup-overlay").style.display = "flex";
-  }
+//  function showPopup() {
+//    document.body.style.overflow = "hidden";
+//    document.getElementById("popup-overlay").style.display = "flex";
+//  }
 
-  function hidePopup() {
-    document.body.style.overflow = "";
-    document.getElementById("popup-overlay").style.display = "none";
-  }
+//  function hidePopup() {
+//    document.body.style.overflow = "";
+//    document.getElementById("popup-overlay").style.display = "none";
+//  }
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const popupText = document.querySelector("#popup-box p");
-    const dontShowBtn = document.getElementById("popup-dont-show");
+//  window.addEventListener("DOMContentLoaded", () => {
+//    const popupText = document.querySelector("#popup-box p");
+//    const dontShowBtn = document.getElementById("popup-dont-show");
 
-    const originalText = popupText.innerHTML;
-    const originalDontShowDisplay = dontShowBtn.style.display;
+//    const originalText = popupText.innerHTML;
+//    const originalDontShowDisplay = dontShowBtn.style.display;
 
     // ----------------------------
     // Maintenance popup (existing)
     // ----------------------------
-    if (!getCookie(COOKIE_NAME)) {
-      showPopup();
-    }
+//    if (!getCookie(COOKIE_NAME)) {
+//      showPopup();
+//    }
 
-    document.getElementById("popup-ok").addEventListener("click", hidePopup);
+ //   document.getElementById("popup-ok").addEventListener("click", hidePopup);
 
-    document.getElementById("popup-dont-show").addEventListener("click", () => {
-      setCookie(COOKIE_NAME, "true", 3650);
-      hidePopup();
-    });
+ //   document.getElementById("popup-dont-show").addEventListener("click", () => {
+ //     setCookie(COOKIE_NAME, "true", 3650);
+ //     hidePopup();
+//    });
 
 // ----------------------------
 // Changelog popup system
 // ----------------------------
-const savedVersion = getCookie(CHANGELOG_COOKIE);
+//const savedVersion = getCookie(CHANGELOG_COOKIE);
 
 // if new or missing version → show changelog popup
-if (savedVersion !== CURRENT_CHANGELOG) {
-  popupText.textContent = changelogMessage;
+//if (savedVersion !== CURRENT_CHANGELOG) {
+  //popupText.textContent = changelogMessage;
 
   // hide "don’t show again" for changelog alerts
-  dontShowBtn.style.display = "none";
+  //dontShowBtn.style.display = "none";
 
-  showPopup();
+//  showPopup();
 
-  document.getElementById("popup-ok").addEventListener("click", () => {
-    popupText.innerHTML = originalText;
-    dontShowBtn.style.display = originalDontShowDisplay;
-  });
-}
+  //document.getElementById("popup-ok").addEventListener("click", () => {
+   // popupText.innerHTML = originalText;
+  //  dontShowBtn.style.display = originalDontShowDisplay;
+ // });
+//}
 
 // ALWAYS update cookie AFTER check
-setCookie(CHANGELOG_COOKIE, CURRENT_CHANGELOG, 3650);
-  });
-</script>
+// setCookie(CHANGELOG_COOKIE, CURRENT_CHANGELOG, 3650);
+ // });
+// < /script>
 	
 	<script src="https://cdn.jsdelivr.net/gh/adryd325/oneko.js/oneko.js"></script>
 </body>
