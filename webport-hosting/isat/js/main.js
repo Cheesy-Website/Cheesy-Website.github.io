@@ -10,26 +10,30 @@ window.onload = function() {
 };
 
 (function() {
-    function resizeGame() {
-        if (typeof Graphics === "undefined" || !Graphics._canvas) return;
 
-        Graphics._updateRealScale();
+function resizeGame() {
+    if (typeof Graphics === "undefined" || !Graphics._canvas) return;
 
-        var canvas = Graphics._canvas;
-        var gameWidth = Graphics.width;
-        var gameHeight = Graphics.height;
+    Graphics._updateRealScale();
 
-        var scale = Math.min(
-            window.innerWidth / gameWidth,
-            window.innerHeight / gameHeight
-        );
+    var canvas = Graphics._canvas;
+    var gameWidth = Graphics.width;
+    var gameHeight = Graphics.height;
 
-        canvas.style.width = (gameWidth * scale) + "px";
-        canvas.style.height = (gameHeight * scale) + "px";
-        canvas.style.position = "absolute";
-        canvas.style.left = ((window.innerWidth - gameWidth * scale) / 2) + "px";
-        canvas.style.top = ((window.innerHeight - gameHeight * scale) / 2) + "px";
-    }
+    var scale = Math.min(
+        window.innerWidth / gameWidth,
+        window.innerHeight / gameHeight
+    );
+
+    canvas.style.width = (gameWidth * scale) + "px";
+    canvas.style.height = (gameHeight * scale) + "px";
+
+    canvas.style.position = "fixed";
+    canvas.style.left = "50%";
+    canvas.style.top = "50%";
+    canvas.style.transform = "translate(-50%, -50%)";
+}
+
 
     function scheduleResize() {
         requestAnimationFrame(resizeGame);
