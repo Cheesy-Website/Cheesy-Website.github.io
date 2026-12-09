@@ -11,29 +11,34 @@ window.onload = function() {
 
 (function() {
 
-function resizeGame() {
-    if (typeof Graphics === "undefined" || !Graphics._canvas) return;
+    function resizeGame() {
+        if (typeof Graphics === "undefined" || !Graphics._canvas) {
+            return;
+        }
 
-    Graphics._updateRealScale();
+        var canvas = Graphics._canvas;
+        var gameWidth = Graphics.width;
+        var gameHeight = Graphics.height;
 
-    var canvas = Graphics._canvas;
-    var gameWidth = Graphics.width;
-    var gameHeight = Graphics.height;
+        var screenWidth = document.documentElement.clientWidth;
+        var screenHeight = document.documentElement.clientHeight;
 
-    var scale = Math.min(
-        window.innerWidth / gameWidth,
-        window.innerHeight / gameHeight
-    );
+        var scale = Math.min(
+            screenWidth / gameWidth,
+            screenHeight / gameHeight
+        );
 
-    canvas.style.width = (gameWidth * scale) + "px";
-    canvas.style.height = (gameHeight * scale) + "px";
+        var width = gameWidth * scale;
+        var height = gameHeight * scale;
 
-    canvas.style.position = "fixed";
-    canvas.style.left = "50%";
-    canvas.style.top = "50%";
-    canvas.style.transform = "translate(-50%, -50%)";
-}
-
+        canvas.style.position = "fixed";
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        canvas.style.left = Math.floor((screenWidth - width) / 2) + "px";
+        canvas.style.top = Math.floor((screenHeight - height) / 2) + "px";
+        canvas.style.margin = "0";
+        canvas.style.transform = "none";
+    }
 
     function scheduleResize() {
         requestAnimationFrame(resizeGame);
@@ -42,9 +47,10 @@ function resizeGame() {
     window.addEventListener("resize", scheduleResize);
     document.addEventListener("fullscreenchange", scheduleResize);
 
-    setInterval(resizeGame, 500);
-
     window.addEventListener("load", function() {
         setTimeout(resizeGame, 1000);
     });
+
+    setInterval(resizeGame, 500);
+
 })();
