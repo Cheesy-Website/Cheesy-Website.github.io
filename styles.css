@@ -1,31 +1,25 @@
 @font-face {
   font-family: "utfont";
   src: url("/fonts/determinationsanswebregular-369x-webfont.woff") format("woff"),
-       url("/fonts/determinationsanswebregular-369x.ttf") format("truetype"); /* Removed duplicate 'src:' */
+       url("/fonts/determinationsanswebregular-369x.ttf") format("truetype");
   font-weight: bold;
   font-style: normal;
 }
 
 body {
   margin: 0;
-  background-color: #000; /* Changed from bright green so it doesn't flash while image loads */
-  background-image: url("https://i.ibb.co/BtyvbdQ/bgBlue.png");
-  background-size: 512px 512px; /* Keeps the seamless tile crisp */
+  background-color: #000;
+  background-image: url("https://ibb.co");
   font-family: "utfont", monospace;
   color: #ffffff;
   text-align: center;
+
+  /* WebKit outline drawn cleanly behind the white letters */
+  -webkit-text-stroke: 6px #000;
+  paint-order: stroke fill;
   
-  /* Crisp 2px pixel-art outline + 4px hard RPG drop shadow */
-  text-shadow: 
-    -2px -2px 0 #000,  
-     2px -2px 0 #000,
-    -2px  2px 0 #000,
-     2px  2px 0 #000,
-     0px -2px 0 #000,
-     0px  2px 0 #000,
-    -2px  0px 0 #000,
-     2px  0px 0 #000,
-     4px  4px 0 #000;
+  /* Optional: keeps a slight 16-bit drop shadow underneath the stroke */
+  text-shadow: 4px 4px 0 #000;
 }
 
 h1 {
@@ -38,4 +32,5 @@ h2 {
 
 p {
   font-size: 40px;
+  -webkit-text-stroke: 4px #000; /* Slightly thinner outline for smaller body text */
 }
