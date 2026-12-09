@@ -10,16 +10,13 @@ body {
   margin: 0;
   background-color: #000;
   background-image: url("https://i.ibb.co/BtyvbdQ/bgBlue.png");
+  background-size: 512px 512px;
   font-family: "utfont", monospace;
   color: #ffffff;
   text-align: center;
-
-  /* WebKit outline drawn cleanly behind the white letters */
-  -webkit-text-stroke: 6px #000;
-  paint-order: stroke fill;
   
-  /* Optional: keeps a slight 16-bit drop shadow underneath the stroke */
-  text-shadow: 4px 4px 0 #000;
+  /* Uses the SVG pixel-dilate filter instead of text-shadow or webkit-text-stroke */
+  filter: url(#pixel-outline);
 }
 
 h1 {
@@ -32,5 +29,4 @@ h2 {
 
 p {
   font-size: 40px;
-  -webkit-text-stroke: 4px #000; /* Slightly thinner outline for smaller body text */
 }
