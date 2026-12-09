@@ -308,7 +308,23 @@ document.addEventListener("click", function(e) {
 	<script src="/scripts/base-loader.js"></script>
 </head>
 <body>
-    <h1 style="color: #00ff00;">The website from the cheese of all cheese (CheeseMan Himself)</h1>
+
+	<svg width="0" height="0" style="position:absolute;z-index:-1;">
+  <defs>
+    <filter id="pixel-outline">
+      <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="3"></feMorphology>
+      <feFlood flood-color="#000000" flood-opacity="1" result="BLACK"></feFlood>
+      <feComposite in="BLACK" in2="DILATED" operator="in" result="OUTLINE"></feComposite>
+      <feMerge>
+        <feMergeNode in="OUTLINE" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
+
+	
+    <h1 style="color: #00ff00;">Welcome to Cheesy-Website</h1>
     <h2 style="color: #00ff00;">This is a hub for my projects</h2>
 
     <div id="changelogtoggle">Change Log (CLICK)</div>
