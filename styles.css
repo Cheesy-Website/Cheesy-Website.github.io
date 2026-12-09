@@ -1,13 +1,32 @@
-  @font-face {
-font-family: "utfont";
-src: url("/fonts/determinationsanswebregular-369x-webfont.woff") format("woff"),
-    src: url("/fonts/determinationsanswebregular-369x.ttf") format("truetype");
-    font-weight: bold;
-    font-style: normal;
+@font-face {
+  font-family: "utfont";
+  src: url("/fonts/determinationsanswebregular-369x-webfont.woff") format("woff"),
+       url("/fonts/determinationsanswebregular-369x.ttf") format("truetype"); /* Removed duplicate 'src:' */
+  font-weight: bold;
+  font-style: normal;
 }
-body {
 
- font-family: 'utfont'; 
+body {
+  margin: 0;
+  background-color: #000; /* Changed from bright green so it doesn't flash while image loads */
+  background-image: url("https://i.ibb.co/BtyvbdQ/bgBlue.png");
+  background-size: 512px 512px; /* Keeps the seamless tile crisp */
+  font-family: "utfont", monospace;
+  color: #ffffff;
+  text-align: center;
+  
+  /* Crisp 2px pixel-art outline + 4px hard RPG drop shadow */
+  text-shadow: 
+    -2px -2px 0 #000,  
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0px -2px 0 #000,
+     0px  2px 0 #000,
+    -2px  0px 0 #000,
+     2px  0px 0 #000,
+     4px  4px 0 #000;
+}
 
 h1 {
   font-size: 60px;
@@ -20,10 +39,3 @@ h2 {
 p {
   font-size: 40px;
 }
-  margin: 0;
-  background: #00a624;
-  background-image: url("https://i.ibb.co/BtyvbdQ/bgBlue.png");
-  text-align: center;
-}
-
-
